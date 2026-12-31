@@ -93,3 +93,12 @@ The `collectorId` reported for chain-of-custody is a SHA-256 prefix of the
 hostname, not the hostname itself. Paths and object hashes are uploaded in
 clear (see the main README's zero-knowledge table); file **content** is only
 ever uploaded as AES-256-GCM ciphertext.
+
+## remote-refs
+
+`remote-refs.mjs` covers the case `forensic-collect` cannot: branches rewritten
+on GitHub. It runs no git commands. Requests go through `gh api --method GET`
+against an in-code path allow-list. `self-test` runs the known cases, then checks
+that five deliberately broken comparisons are caught. Evidence names your repos,
+including private ones, so keep the case directory out of public repos. An
+existing case is never overwritten.
