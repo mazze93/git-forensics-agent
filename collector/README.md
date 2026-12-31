@@ -91,7 +91,7 @@ identical whether a human runs `scan` once or a daemon posts on a schedule.
 
 The `collectorId` reported for chain-of-custody is a SHA-256 prefix of the
 hostname, not the hostname itself. Paths and object hashes are uploaded in
-clear (see the main README's zero-knowledge table); file **content** is only
+clear (see "What the agent can and cannot see" in the main README); file **content** is only
 ever uploaded as AES-256-GCM ciphertext.
 
 ## remote-refs
