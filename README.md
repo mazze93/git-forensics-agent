@@ -140,6 +140,20 @@ node collector/forensic-collect.mjs repair \
 #   records the confirmed repair in the immutable audit log.
 ```
 
+### Remote refs: what did a bot do to my branches?
+
+A tampered index is local. A GitHub App that force-pushes or merges is not, and
+the Worker cannot see it either. `collector/remote-refs.mjs` is a separate,
+local-only tool: it reads GitHub's activity log for one account with GET
+requests, compares content, and writes the case to disk. It uploads nothing and
+does not use the Worker.
+
+```bash
+node collector/remote-refs.mjs collect --actor 'some-app[bot]' --owned --case ~/cases/some-app
+node collector/remote-refs.mjs analyze --case ~/cases/some-app
+node collector/remote-refs.mjs limits      # what it cannot tell you
+```
+
 ### Decrypt sealed content for review
 
 ```bash
@@ -189,5 +203,6 @@ src/
   env.ts        Worker bindings
 public/index.html   dashboard (Cipher Gothic, WCAG AA, no build step)
 collector/forensic-collect.mjs   local read-only collector (no deps)
+collector/remote-refs.mjs        remote ref rewrites by one account (GitHub GETs only, no deps)
 test/analysis.test.ts            vitest unit tests
 ```
