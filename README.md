@@ -1,6 +1,7 @@
 # git-forensics-agent
 
-A **zero-knowledge forensic case-file agent** for adversarial git incidents —
+A **forensic case-file agent that never receives your file contents in the
+clear**, for adversarial git incidents —
 index corruption (`fatal: unable to read <hash>`), staged repository
 replacement, cross-repo coordinated tampering, and the `CLAUDE.md` semantic
 attack vector.
@@ -37,7 +38,7 @@ chain of custody, cross-repo correlation, and a repair gate.
                                                    the BRAIN + CASE FILE
 ```
 
-## Zero-knowledge data model
+## What the agent can and cannot see
 
 | Travels in clear (fingerprints)             | Encrypted on-device (never readable by the agent) |
 | ------------------------------------------- | ------------------------------------------------- |
@@ -45,11 +46,14 @@ chain of custody, cross-repo correlation, and a repair gate.
 | `fatal: unable to read` hashes, fsck flags  | the staged `CLAUDE.md` text                       |
 | counts, status lines, timestamps            | any captured content preview                      |
 
-A git object id is a one-way fingerprint — it drives all correlation and even
-the `CLAUDE.md` drift detection (which compares *hashes*, not content) while
-revealing nothing. Content rides only as AES-256-GCM ciphertext whose key never
-leaves the collector. The product can therefore truthfully claim: **"we
-correlate on fingerprints we can verify but cannot read your code."**
+File content is uploaded only as AES-256-GCM ciphertext, and the key never leaves
+the collector. Correlation and the `CLAUDE.md` drift check compare *hashes*, not
+content. In short: **the agent can match your files, but cannot read them.**
+
+This is client-side content encryption, not zero-knowledge. The agent does learn
+metadata: file paths, object hashes, modes, counts, status lines and timestamps.
+A git object id can't be reversed, but anyone who already has a file, or can
+guess its exact contents, can compute the same id and confirm you have it.
 
 > Paths travel in clear in v1 (needed for usable correlation and display). A
 > "paranoid mode" that HMACs paths with a per-tenant pepper is a documented

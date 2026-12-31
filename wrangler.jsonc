@@ -1,5 +1,5 @@
 {
-  // Zero-knowledge git-forensics case-file agent.
+  // Git-forensics case-file agent. File content arrives encrypted; metadata does not.
   // Secrets (NEVER commit): set with `wrangler secret put`
   //   INGEST_TOKEN        — bearer the local collector presents to submit evidence
   //   REPAIR_SIGNING_KEY  — HMAC key the agent uses to sign repair-authorization tokens
